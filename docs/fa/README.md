@@ -64,3 +64,11 @@ python3 -m tm_second_brain.cli --vault ./my-vault backup ./vault-backup.tar.gz
 
 * **مولوی‌پرو (راهنمای جامع):** [TM Second Brain چیست؟ راهنمای کامل حافظه دائمی و مغز دوم برای انسان‌ها و ایجنت‌های هوش مصنوعی](https://molavi.pro/fa/notes/tm-second-brain-persistent-memory)
 * **اینتن (معماری حافظه برند و تیم فروش):** [چرا هوش مصنوعی کسب‌وکارتان هر روز حافظه‌اش را از دست می‌دهد؟ معرفی TM Second Brain](https://inten.asia/blog/tm-second-brain-persistent-memory)
+
+<!-- ECOSYSTEM_INTEGRATION_START -->
+## معماری و یکپارچه‌سازی در اکوسیستم
+
+- **Ecosystem Layer**: `Layer 2: Memory Infrastructure`
+- **Role**: **حافظه تکامل‌یابنده (Evolving Memory)** محلی‌محور (Markdown + YAML + کش قابل‌بازسازی SQLite FTS5/BM25) را همراه با `lint`، ادغام خودکار `consolidate`، دفتر تصمیمات (`DecisionLedger`) و `handoff` بین ایجنت‌ها برای `molavi-agentic-os`، هرمز و همزاد فراهم می‌کند.
+- **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
+<!-- ECOSYSTEM_INTEGRATION_END -->

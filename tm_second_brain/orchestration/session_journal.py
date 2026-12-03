@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from typing import Any
@@ -16,9 +17,55 @@ class SessionJournal:
     def __init__(self, vault_root: Path) -> None:
         self.vault_root = Path(vault_root)
         self.sessions_dir = self.vault_root / ".tm-brain" / "orchestration_sessions"
+        self.handoffs_dir = self.vault_root / ".tm-brain" / "handoffs"
 
     def ensure_storage(self) -> None:
         self.sessions_dir.mkdir(parents=True, exist_ok=True)
+        self.handoffs_dir.mkdir(parents=True, exist_ok=True)
+
+    def record_handoff(
+        self,
+        *,
+        from_agent: str,
+        summary: str,
+        to_agent: str = "any",
+        next_steps: list[str] | None = None,
+        blockers: list[str] | None = None,
+        modified_files: list[str] | None = None,
+        project: str | None = None,
+    ) -> dict[str, Any]:
+        """Persist a structured cross-agent handoff record."""
+        self.ensure_storage()
+        now = datetime.now(timezone.utc)
+        handoff_id = f"handoff_{now.strftime('%Y%m%d_%H%M%S_%f')}"
+        payload: dict[str, Any] = {
+            "handoff_id": handoff_id,
+            "timestamp": now.isoformat().replace("+00:00", "Z"),
+            "from_agent": from_agent,
+            "to_agent": to_agent,
+            "project": project,
+            "summary": summary,
+            "next_steps": list(next_steps or []),
+            "blockers": list(blockers or []),
+            "modified_files": list(modified_files or []),
+        }
+        path = self.handoffs_dir / f"{handoff_id}.json"
+        atomic_write_text(path, json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+        return payload
+
+    def get_latest_handoff(self, *, to_agent: str | None = None) -> dict[str, Any] | None:
+        """Return the most recent cross-agent handoff record, optionally filtered by target agent."""
+        if not self.handoffs_dir.is_dir():
+            return None
+        files = sorted(self.handoffs_dir.glob("handoff_*.json"), reverse=True)
+        for p in files:
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if to_agent is None or data.get("to_agent") in (to_agent, "any"):
+                return data
+        return None
 
     def _session_file(self, session_id: str) -> Path:
         return self.sessions_dir / f"{session_id}.json"

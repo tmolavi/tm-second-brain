@@ -100,6 +100,25 @@ def _build_parser() -> argparse.ArgumentParser:
     orc_stat = orc_sub.add_parser("status", help="Get details of a session")
     orc_stat.add_argument("session_id")
 
+    lnt = sub.add_parser("lint", help="Audit vault for broken wikilinks, orphans, and stale notes")
+    lnt.add_argument("--stale-days", type=int, default=30)
+
+    cns = sub.add_parser("consolidate", help="Detect and supersede near-duplicate active memories")
+    cns.add_argument("--threshold", type=float, default=0.8)
+    cns.add_argument("--dry-run", action="store_true")
+
+    hnd = sub.add_parser("handoff", help="Record or fetch a cross-agent session handoff")
+    hnd_sub = hnd.add_subparsers(dest="handoff_cmd", required=True)
+    hnd_rec = hnd_sub.add_parser("record", help="Persist a structured handoff record")
+    hnd_rec.add_argument("--from-agent", required=True)
+    hnd_rec.add_argument("--to-agent", default="any")
+    hnd_rec.add_argument("--summary", required=True)
+    hnd_rec.add_argument("--next", dest="next_steps", action="append", default=[])
+    hnd_rec.add_argument("--blocker", dest="blockers", action="append", default=[])
+    hnd_rec.add_argument("--project", default=None)
+    hnd_lat = hnd_sub.add_parser("latest", help="Fetch the latest handoff record")
+    hnd_lat.add_argument("--to-agent", default=None)
+
     return parser
 
 
@@ -254,6 +273,42 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(json.dumps({"error": f"Session '{args.session_id}' not found."}, indent=2))
                 return 1
             print(json.dumps(session_data, indent=2, ensure_ascii=False))
+            return 0
+
+    if args.command == "lint":
+        from .memory.evolution import lint_vault
+
+        report = lint_vault(store, stale_days=args.stale_days)
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0 if report["healthy"] else 1
+
+    if args.command == "consolidate":
+        from .memory.evolution import consolidate_memories
+
+        report = consolidate_memories(
+            store, similarity_threshold=args.threshold, dry_run=args.dry_run
+        )
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "handoff":
+        from .orchestration.session_journal import SessionJournal
+
+        journal = SessionJournal(store.vault_root)
+        if args.handoff_cmd == "record":
+            rec = journal.record_handoff(
+                from_agent=args.from_agent,
+                to_agent=args.to_agent,
+                summary=args.summary,
+                next_steps=args.next_steps,
+                blockers=args.blockers,
+                project=args.project,
+            )
+            print(json.dumps(rec, indent=2, ensure_ascii=False))
+            return 0
+        if args.handoff_cmd == "latest":
+            rec = journal.get_latest_handoff(to_agent=args.to_agent)
+            print(json.dumps(rec or {}, indent=2, ensure_ascii=False))
             return 0
 
     return 1

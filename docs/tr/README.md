@@ -64,3 +64,11 @@ python3 -m tm_second_brain.cli --vault ./my-vault backup ./vault-backup.tar.gz
 
 * **Molavi.pro (Türkçe Rehber):** [TM Second Brain Nedir? İnsanlar ve Yapay Zeka Ajanları İçin Kalıcı Hafıza Rehberi](https://molavi.pro/tr/notes/tm-second-brain-persistent-memory)
 * **Inten (English Guide):** [Why Your AI Sales & Engineering Stack Forgets Everything Overnight—And How TM Second Brain Fixes It at $0.00](https://inten.asia/blog/tm-second-brain-persistent-memory-en)
+
+<!-- ECOSYSTEM_INTEGRATION_START -->
+## Mimari ve Ekosistem Entegrasyonu
+
+- **Ecosystem Layer**: `Layer 2: Memory Infrastructure`
+- **Role**: `molavi-agentic-os`, Hermes ve Hamzad için yerel öncelikli **Evrimleşen Bellek (Evolving Memory)** (Markdown + YAML + SQLite FTS5/BM25), `lint`, otonom `consolidate`, `DecisionLedger` ve ajanlar arası `handoff` sağlar.
+- **Core OS**: [`molavi-agentic-os`](https://github.com/tmolavi/molavi-agentic-os) | **Evolving Memory**: [`tm-second-brain`](https://github.com/tmolavi/tm-second-brain) | **MCP GEO Facade**: [`mcp-geo-server`](https://github.com/tmolavi/mcp-geo-server)
+<!-- ECOSYSTEM_INTEGRATION_END -->

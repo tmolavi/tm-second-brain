@@ -1,4 +1,4 @@
-🌐 **English** | [فارسی](docs/fa/README.md) | [Türkçe](docs/tr/README.md) | [Azərbaycan dili](docs/az/README.md) | [العربية](docs/ar/README.md)
+🌐 **[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
 
 # TM Second Brain (`tm-second-brain`)
 
@@ -78,9 +78,21 @@ python3 -m tm_second_brain.cli --vault ./my-vault backup ./vault-backup.tar.gz
 
 ---
 
+## 🤖 AI Models, APIs & Integrations
+
+`tm-second-brain` runs **$0.00 offline by default** using pure Python stdlib BM25 + SQLite FTS5 + wikilink graph expansion with zero mandatory API keys.
+
+Optional semantic retrieval and reranking backends (`RetrievalBackend`) can be configured via environment variables:
+- **Local / Zero-Cost:** Ollama (`qwen2.5:7b` / `BAAI/bge-m3`) or QMD.
+- **Cloud Embeddings & Reranking (Optional):** OpenAI `text-embedding-3-small`, Cohere `embed-multilingual-v3.0` / `rerank-v3.5`, or Google `text-embedding-004`.
+
+See [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md) for the full capability matrix and `.env` templates.
+
+---
+
 ## 6. Comprehensive Guides & Publications
 
-* **Molavi.pro (English Guide):** [What Is TM Second Brain? A Complete Guide to Persistent Memory for Humans and AI Agents](https://molavi.pro/notes/tm-second-brain-persistent-memory)
+* **Molavi.pro (English Guide):** [TM Second Brain: Local-First Persistent Memory](https://molavi.pro/notes/tm-second-brain-persistent-memory) — Complete guide to local-first Markdown memory, conflict resolution, and MCP integration for AI agents.
 * **Inten (Sales OS & Architecture Guide):** [Why Your AI Sales & Engineering Stack Forgets Everything Overnight—And How TM Second Brain Fixes It at $0.00](https://inten.asia/blog/tm-second-brain-persistent-memory-en)
 
 <!-- ECOSYSTEM_INTEGRATION_START -->

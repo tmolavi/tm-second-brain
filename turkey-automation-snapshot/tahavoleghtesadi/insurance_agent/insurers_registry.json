@@ -1,0 +1,425 @@
+[
+  {
+    "name": "بیمه ایران",
+    "slug": "بیمه-ایران",
+    "official_website": "https://iraninsurance.ir/home",
+    "ownership_type": "دولتی (سهامی عام)",
+    "founded_year": 1314,
+    "phone": "021-88908890",
+    "aliases": [
+      "شرکت سهامی بیمه ایران",
+      "بیمه مرکزی ایران (اشتباه رایج)"
+    ],
+    "reachable": true,
+    "news_url": "https://iraninsurance.ir/akhbararbaein",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه آسیا",
+    "slug": "بیمه-آسیا",
+    "official_website": "https://bimehasia.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1338,
+    "phone": "021-84220",
+    "aliases": [
+      "شرکت بیمه آسیا",
+      "بیمه اسیا"
+    ],
+    "reachable": true,
+    "news_url": "https://bimehasia.ir/#",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه البرز",
+    "slug": "بیمه-البرز",
+    "official_website": "https://alborzinsurance.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1338,
+    "phone": "021-84320",
+    "aliases": [
+      "شرکت بیمه البرز"
+    ],
+    "reachable": true,
+    "news_url": "https://alborzinsurance.ir/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه دانا",
+    "slug": "بیمه-دانا",
+    "official_website": "https://dana-insurance.com",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1353,
+    "phone": "021-82450",
+    "aliases": [
+      "شرکت بیمه دانا"
+    ],
+    "reachable": true,
+    "news_url": "https://dana-insurance.com/fa-IR/Portal/1/page/%D8%B5%D9%81%D8%AD%D9%87-%D8%A7%D8%B5%D9%84%DB%8C",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه پارسیان",
+    "slug": "بیمه-پارسیان",
+    "official_website": "https://parsianinsurance.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1382,
+    "phone": "021-8259",
+    "aliases": [
+      "شرکت بیمه پارسیان"
+    ],
+    "reachable": true,
+    "news_url": "https://parsianinsurance.ir/DesktopModules/News/NewsXml.aspx?&mid=13858&CategoryID=0&wVersion=Staging&tabID=1&Lang=fa-IR&site=parsianinsurance&mTitle=%D8%A8%DB%8C%D9%85%D9%87%20%D9%BE%D8%A7%D8%B1%D8%B3%DB%8C%D8%A7%D9%86&pTitle=%D8%A8%DB%8C%D9%85%D9%87%20%D9%BE%D8%A7%D8%B1%D8%B3%DB%8C%D8%A7%D9%86&IsInArchiveMode=False&ArchiveCategory=1&ArchiveYear=2021&ArchiveMonth=8&ArchiveDay=11&OAN=0",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه پاسارگاد",
+    "slug": "بیمه-پاسارگاد",
+    "official_website": "https://pasargadinsurance.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1385,
+    "phone": "021-82489",
+    "aliases": [
+      "شرکت بیمه پاسارگاد"
+    ],
+    "reachable": true,
+    "news_url": "https://pasargadinsurance.ir/خبرها",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه سامان",
+    "slug": "بیمه-سامان",
+    "official_website": "https://www.si24.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1383,
+    "phone": "021-8943",
+    "aliases": [
+      "شرکت بیمه سامان"
+    ],
+    "reachable": true,
+    "news_url": "https://www.si24.ir/blog",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه کارآفرین",
+    "slug": "بیمه-کارآفرین",
+    "official_website": "https://www.karafarin-insurance.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1382,
+    "phone": "021-41802",
+    "aliases": [
+      "شرکت بیمه کارآفرین"
+    ],
+    "reachable": true,
+    "news_url": "https://www.karafarin-insurance.ir/fa/page/50421-اخبار.html",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه معلم",
+    "slug": "بیمه-معلم",
+    "official_website": "https://mic.co.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1373,
+    "phone": "021-82420",
+    "aliases": [
+      "شرکت بیمه معلم"
+    ],
+    "reachable": true,
+    "news_url": "https://mic.co.ir/fa/..\\s/mfarkI",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه ملت",
+    "slug": "بیمه-ملت",
+    "official_website": "https://melat.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1382,
+    "phone": "021-82438",
+    "aliases": [
+      "شرکت بیمه ملت"
+    ],
+    "reachable": true,
+    "news_url": "https://melat.ir/news",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه سینا",
+    "slug": "بیمه-سینا",
+    "official_website": "https://sinainsurance.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1382,
+    "phone": "021-82491",
+    "aliases": [
+      "شرکت بیمه سینا"
+    ],
+    "reachable": true,
+    "news_url": "https://sinainsurance.ir/parameters/sinainsurance/modules/file_manager/store_folder/information/اطلاعیه_تاریخ_قرارداد_مراکز_درمانی.pdf",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه دی",
+    "slug": "بیمه-دی",
+    "official_website": "https://www.dayins.com",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1383,
+    "phone": "021-2728",
+    "aliases": [
+      "شرکت بیمه دی"
+    ],
+    "reachable": true,
+    "news_url": "https://www.dayins.com/news",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه رازی",
+    "slug": "بیمه-رازی",
+    "official_website": "https://razi24.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1382,
+    "phone": "021-83385",
+    "aliases": [
+      "شرکت بیمه رازی"
+    ],
+    "reachable": true,
+    "news_url": "https://razi24.ir/#tabsNavigationSimple1",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه نوین",
+    "slug": "بیمه-نوین",
+    "official_website": "https://novininsurance.com",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1384,
+    "phone": "021-48100",
+    "aliases": [
+      "شرکت بیمه نوین"
+    ],
+    "reachable": true,
+    "news_url": "https://novininsurance.com/#main-slider",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه میهن",
+    "slug": "بیمه-میهن",
+    "official_website": "https://mihaninsurance.com/fa",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1389,
+    "phone": "021-43456",
+    "aliases": [
+      "شرکت بیمه میهن"
+    ],
+    "reachable": true,
+    "news_url": "https://mihaninsurance.com/shareholders-invitation",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه کوثر",
+    "slug": "بیمه-کوثر",
+    "official_website": "https://www.kins.ir:443",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1389,
+    "phone": "021-89382",
+    "aliases": [
+      "شرکت بیمه کوثر"
+    ],
+    "reachable": true,
+    "news_url": "https://www.kins.ir:443/ArchiveNews/News",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه ما",
+    "slug": "بیمه-ما",
+    "official_website": "https://www.bimehma.com",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1390,
+    "phone": "021-82464",
+    "aliases": [
+      "شرکت بیمه ما"
+    ],
+    "reachable": true,
+    "news_url": "https://www.bimehma.com/#page6",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه آرمان",
+    "slug": "بیمه-آرمان",
+    "official_website": "https://armanins.com",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1390,
+    "phone": "021-83539",
+    "aliases": [
+      "شرکت بیمه آرمان"
+    ],
+    "reachable": true,
+    "news_url": "https://armanins.com/fa/page/100711-اخبار.html",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه تعاون",
+    "slug": "بیمه-تعاون",
+    "official_website": "https://taavon-ins.ir",
+    "ownership_type": "تعاونی سهامی عام",
+    "founded_year": 1391,
+    "phone": "021-89373",
+    "aliases": [
+      "شرکت بیمه تعاون"
+    ],
+    "reachable": true,
+    "news_url": "https://taavon-ins.ir/news/index/1",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه سرمد",
+    "slug": "بیمه-سرمد",
+    "official_website": "https://sarmadins.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1392,
+    "phone": "021-83640",
+    "aliases": [
+      "شرکت بیمه سرمد"
+    ],
+    "reachable": false,
+    "news_url": null,
+    "rss_url": null
+  },
+  {
+    "name": "بیمه تجارت نو",
+    "slug": "بیمه-تجارت-نو",
+    "official_website": "https://tejaratnoins.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1395,
+    "phone": "021-2779",
+    "aliases": [
+      "شرکت بیمه تجارت نو"
+    ],
+    "reachable": true,
+    "news_url": "https://tejaratnoins.ir/blog/",
+    "rss_url": "https://tejaratnoins.ir/feed/"
+  },
+  {
+    "name": "بیمه حکمت صبا",
+    "slug": "بیمه-حکمت-صبا",
+    "official_website": "https://hekmatins.ir",
+    "ownership_type": "خصوصی (سهامی عام)",
+    "founded_year": 1395,
+    "phone": "021-89378",
+    "aliases": [
+      "شرکت بیمه حکمت صبا",
+      "بیمه حکمت"
+    ],
+    "reachable": false,
+    "news_url": null,
+    "rss_url": null
+  },
+  {
+    "name": "بیمه حافظ",
+    "slug": "بیمه-حافظ",
+    "official_website": "https://hafezinsurance.ir",
+    "ownership_type": "خصوصی (مناطق آزاد و سرزمین اصلی)",
+    "founded_year": 1381,
+    "phone": "021-88542030",
+    "aliases": [
+      "شرکت بیمه حافظ"
+    ],
+    "reachable": true,
+    "news_url": "https://hafezinsurance.ir/news/all",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه آسماری",
+    "slug": "بیمه-آسماری",
+    "official_website": "https://asmari-insurance.com",
+    "ownership_type": "خصوصی (مناطق آزاد)",
+    "founded_year": 1391,
+    "phone": "021-88196060",
+    "aliases": [
+      "شرکت بیمه آسماری"
+    ],
+    "reachable": true,
+    "news_url": "https://asmari-insurance.com/%d8%a7%d8%ae%d8%a8%d8%a7%d8%b1-%d9%88-%d8%a8%d9%84%d8%a7%da%af/",
+    "rss_url": "https://asmari-insurance.com/feed/"
+  },
+  {
+    "name": "بیمه امید",
+    "slug": "بیمه-امید",
+    "official_website": "https://omidins.com",
+    "ownership_type": "خصوصی (مناطق آزاد)",
+    "founded_year": 1380,
+    "phone": "021-88732085",
+    "aliases": [
+      "شرکت بیمه امید"
+    ],
+    "reachable": false,
+    "news_url": null,
+    "rss_url": null
+  },
+  {
+    "name": "بیمه ایران معین",
+    "slug": "بیمه-ایران-معین",
+    "official_website": "https://iranmoein.ir",
+    "ownership_type": "مناطق آزاد و ویژه اقتصادی",
+    "founded_year": 1382,
+    "phone": "021-88777022",
+    "aliases": [
+      "شرکت بیمه ایران معین"
+    ],
+    "reachable": false,
+    "news_url": null,
+    "rss_url": "https://anishaweb.ir/feed/"
+  },
+  {
+    "name": "بیمه زندگی خاورمیانه",
+    "slug": "بیمه-زندگی-خاورمیانه",
+    "official_website": "https://melico.ir",
+    "ownership_type": "تخصصی بیمه‌های زندگی",
+    "founded_year": 1395,
+    "phone": "021-82475",
+    "aliases": [
+      "بیمه خاورمیانه"
+    ],
+    "reachable": true,
+    "news_url": "https://melico.ir/life-insurance",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه اتکایی ایرانیان",
+    "slug": "بیمه-اتکایی-ایرانیان",
+    "official_website": "https://www.iranianre.com/fa",
+    "ownership_type": "اتکایی (سهامی عام)",
+    "founded_year": 1388,
+    "phone": "021-88652010",
+    "aliases": [
+      "شرکت بیمه اتکایی ایرانیان"
+    ],
+    "reachable": true,
+    "news_url": "https://www.iranianre.com/fa",
+    "rss_url": null
+  },
+  {
+    "name": "بیمه اتکایی امین",
+    "slug": "بیمه-اتکایی-امین",
+    "official_website": "https://aminre.com",
+    "ownership_type": "اتکایی (سهامی عام)",
+    "founded_year": 1382,
+    "phone": "021-88707090",
+    "aliases": [
+      "شرکت بیمه اتکایی امین"
+    ],
+    "reachable": false,
+    "news_url": null,
+    "rss_url": null
+  },
+  {
+    "name": "بیمه اتکایی آوای پارس",
+    "slug": "بیمه-اتکایی-آوای-پارس",
+    "official_website": "https://avayeparsre.com",
+    "ownership_type": "اتکایی (سهامی عام)",
+    "founded_year": 1400,
+    "phone": "021-22040000",
+    "aliases": [
+      "بیمه اتکایی آوای پارس"
+    ],
+    "reachable": false,
+    "news_url": null,
+    "rss_url": null
+  }
+]

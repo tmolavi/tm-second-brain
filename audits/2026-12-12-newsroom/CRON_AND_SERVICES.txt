@@ -1,0 +1,67 @@
+=== SOURCE: hamzad-server (178.208.187.187) | CAPTURED: 2026-12-12T16:15Z (READ-ONLY, SECRETS MASKED) ===
+
+=== 1. ROOT CRONTAB (crontab -l) ===
+*/30 * * * * flock -n /tmp/trendinsight-cron.lock /opt/trendinsight/scripts/run-production-cron.sh 2>&1 | logger -t trendinsight-cron
+5 * * * * /opt/trendinsight/scripts/collect-production-logs.sh >/dev/null 2>&1
+50 * * * * /usr/local/sbin/hamzad-local-dump.sh >/dev/null 2>&1
+30 * * * * ionice -c 3 nice -n 19 python3 /usr/local/bin/hamzad_dr_mesh.py --node turkey --priority 2 --mode hourly >/var/log/hamzad_dr_mesh.log 2>&1
+0 3 * * * ionice -c 3 nice -n 19 python3 /usr/local/bin/hamzad_dr_mesh.py --node turkey --priority 2 --mode daily >/var/log/hamzad_dr_mesh.log 2>&1
+*/15 * * * * flock -n /tmp/hermes-dr-mehrabi-tick.lock docker exec hamzad-hermes-dashboard hermes -p dr-mehrabi cron tick >/var/log/hermes-dr-mehrabi-cron.log 2>&1
+*/15 * * * * flock -n /tmp/hermes-default-tick.lock docker exec -u hermes hamzad-hermes-dashboard hermes cron tick >/var/log/hermes-default-cron.log 2>&1
+25 */2 * * * flock -n /tmp/tahavol_ins.lock bash -c "set -a; source /opt/projects/turkey-automation/.gateway_env; set +a; python3 /opt/projects/turkey-automation/tahavoleghtesadi/insurance_agent/insurance_reporter.py --mode all --max-posts 3" >> /var/log/tahavol_insurance.log 2>&1
+*/8 * * * * flock -n /tmp/rasad_sports.lock bash -c "set -a; source /opt/projects/turkey-automation/.gateway_env; set +a; python3 /opt/projects/turkey-automation/rasadvarzeshi/victory_sports_cron.py" >> /var/log/rasad_sports_cron.log 2>&1
+15 */4 * * * flock -n /tmp/futuretech.lock bash -c "set -a; source /opt/projects/turkey-automation/.gateway_env; set +a; python3 /opt/projects/turkey-automation/futureinnovatetech/tech_newsroom_cron.py" >> /var/log/futuretech_cron.log 2>&1
+10 */3 * * * flock -n /tmp/tahavol_econ.lock bash -c "set -a; source /opt/projects/turkey-automation/.gateway_env; set +a; python3 /opt/projects/turkey-automation/tahavoleghtesadi/economic_tribun_cron.py" >> /var/log/tahavol_econ.log 2>&1
+0 * * * * flock -n /tmp/fa_vazeh.lock bash -c "set -a; source /opt/projects/turkey-automation/.gateway_env; set +a; python3 /opt/projects/turkey-automation/vazeh/fa_vazeh_daily_cron.py" >> /var/log/fa_vazeh_cron.log 2>&1
+*/2 * * * * /usr/bin/python3 /opt/projects/negah_cache_warmer.py >/dev/null 2>&1
+0 */2 * * * flock -n /tmp/negah_ghatreh.lock /opt/projects/turkey-automation/.venv/bin/python /opt/projects/turkey-automation/negah/negah_ghatreh_cron.py >> /var/log/negah_ghatreh_cron.log 2>&1
+15 * * * * flock -n /tmp/negah_trends.lock /opt/projects/turkey-automation/.venv/bin/python /opt/projects/turkey-automation/negah/negah_trends_cron.py >> /var/log/negah_trends_cron.log 2>&1
+0 21,23,2 * * * flock -n /tmp/pooya_council.lock /opt/projects/turkey-automation/council/run_pooya_council.sh run-session --rounds 3 --max-minutes 45 >> /var/log/pooya_council.log 2>&1
+
+=== 2. /etc/cron.d/ (HAMZAD / HERMES RELATED) ===
+--- /etc/cron.d/hamzad-backup ---
+0 3 * * 0   root   /opt/projects/hamzad-core/scripts/hamzad_weekly_backup.sh
+--- /etc/cron.d/hamzad-hermes-self-learn ---
+0 4 * * * root docker exec -u hermes hamzad-hermes-dashboard python3 /opt/data/scripts/karpathy_self_learn_tick.py >> /opt/projects/hamzad-hermes-dashboard/data/logs/karpathy_self_learn.log 2>&1
+--- /etc/cron.d/hermes-growth-autopilot ---
+0 * * * * root /usr/bin/python3 /opt/projects/hamzad-core/scripts/hermes_growth_autopilot_daemon.py >> /var/log/hermes_growth_autopilot.log 2>&1
+
+=== 3. SYSTEMD TIMERS (ACTIVE RELEVANT) ===
+staging-hermes-observer.timer    -> staging-hermes-observer.service (every ~5m)
+hamzad-autonomy-snapshot.timer   -> hamzad-autonomy-snapshot.service
+hamzad-storage-tier-health.timer -> hamzad-storage-tier-health.service
+hamzad-backup-evacuator.timer    -> hamzad-backup-evacuator.service
+hamzad-owner-daily-report.timer  -> hamzad-owner-daily-report.service
+hamzad-backup-daily.timer        -> hamzad-backup@daily.service
+hamzad-backup-weekly.timer       -> hamzad-backup@weekly.service
+hamzad-disaster-recovery.timer   -> hamzad-disaster-recovery.service
+hamzad-daily-maintenance.timer   -> hamzad-daily-maintenance.service
+
+=== 4. SYSTEMD SERVICES (ACTIVE RELEVANT) ===
+cron.service                loaded active running Regular background program processing daemon
+docker.service              loaded active running Docker Application Container Engine
+hermes-bridge-mcp.service   loaded active running Hermes Bridge MCP Online SSE Service
+hetzner-coolify-s3.service  loaded active running Hetzner Storage Box S3 Gateway for Coolify
+khabarlarbot.service        loaded active running Khabarlar Telegram Bot (Turkey Server)
+
+=== 5. RELATED RUNNING CONTAINERS (docker ps) ===
+hamzad-gateway                hamzad-gateway-hamzad-gateway                         Up 7 days (healthy)   0.0.0.0:8080->8080/tcp
+hamzad-hermes-dashboard       nousresearch/hermes-agent:v0.23.6                     Up 7 days             127.0.0.1:9127->9127/tcp
+staging-hermes                hamzad-integration-staging-hermes:tm-sb-v0.1.0-rc1    Up 7 days
+pouya-hermes                  d4da4a40cd7a                                          Up 7 days             127.0.0.1:9119->9119/tcp
+hamzad-flow                   52482259eb52                                          Up 7 days (healthy)   127.0.0.1:5678->5678/tcp
+hamzad-api-core               hamzad-core-hamzad-api:tm-sb-v0.1.0-rc1               Up 43 hours (healthy) 127.0.0.1:8000->8000/tcp
+hamzad-content-worker         hamzad-core-hamzad-content-worker                     Up 7 days (healthy)   8000/tcp
+hamzad-audio-worker           hamzad-core-hamzad-worker                             Up 7 days (healthy)   8000/tcp
+hamzad-radar-worker           hamzad-core-hamzad-radar-worker                       Up 7 days (healthy)   8000/tcp
+hamzad-langgraph              hamzad-langgraph-hamzad-langgraph                     Up 7 days             8002/tcp
+hamzad-ara                    hamzad-ara-hamzad-ara                                 Up 7 days (healthy)   127.0.0.1:3050->3050/tcp
+hamzad-panel                  hamzad-panel-hamzad-panel                             Up 7 days (healthy)   127.0.0.1:3020->3000/tcp
+telegram-bot-api              aiogram/telegram-bot-api:latest                       Up 7 days             127.0.0.1:8081->8081/tcp
+
+=== 6. RELEVANT HOST PROCESSES (ps aux, secrets masked) ===
+root   1054  /usr/sbin/cron -f -P
+root 408422  /opt/projects/hermes_bridge_mcp/.venv/bin/python3 -m hermes_bridge_mcp.cli serve --mode sse --port 8095 --host 127.0.0.1
+root 1780463 /usr/bin/python3 /opt/projects/turkey-automation/khabarlar/bot.py
+10000 394880 /opt/hermes/.venv/bin/python ... dashboard --host 0.0.0.0 --port 9127 --no-open
+10000 9119   /opt/hermes/.venv/bin/python3 /opt/hermes/.venv/bin/hermes dashboard --host 0.0.0.0 --port 9119 --no-open --skip-build

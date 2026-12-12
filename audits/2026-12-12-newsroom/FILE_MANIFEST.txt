@@ -1,0 +1,18 @@
+# FILE MANIFEST — hamzad-server (178.208.187.187) | 2026-12-12T16:15Z
+
+path | size_bytes | mtime | sha256
+---|---|---|---
+/opt/projects/turkey-automation/vazeh/fa_vazeh_daily_cron.py | 7078 | 2026-12-10 11:00:38.881002018 +0000 | a99ef5fde992da0f22c17bc8eacad08e37afea4722d7b6ba343db4b5ce983ed0
+/opt/projects/turkey-automation/rasadvarzeshi/victory_sports_cron.py | 7778 | 2026-12-10 10:16:17.291119216 +0000 | 6050f1840db616dde13b439cde792c427f9764802a2ecab219054bc00fc00c49
+/opt/projects/turkey-automation/tahavoleghtesadi/economic_tribun_cron.py | 6837 | 2026-12-10 11:00:38.881002018 +0000 | 8cd5c6d67e3827365a4cb188398fcc2797b83c96af1c6961934d288c1edcefdc
+/opt/projects/turkey-automation/tahavoleghtesadi/insurance_agent/insurance_reporter.py | 22287 | 2026-12-10 08:43:00.063570570 +0000 | 1e260cf13d3b36f2510fdde14c968d4ec52c498eff42ff8d50ca79faa40d7537
+/opt/projects/turkey-automation/futureinnovatetech/tech_newsroom_cron.py | 7911 | 2026-12-10 10:57:48.502971506 +0000 | 1245a3e60bc1fc7cef426eaada9144413d7701d189418fc8a630a7ff0f714577
+/opt/projects/turkey-automation/negah/negah_ghatreh_cron.py | 3382 | 2026-12-11 00:27:59.861966619 +0000 | a73351c808d3893c92c8db3ee1a2060f6cb2e928a25e1fe80e3d29af9e9e65ae
+/opt/projects/turkey-automation/negah/negah_trends_cron.py | 2086 | 2026-12-11 00:28:00.157962103 +0000 | adba3a9e48459c81679542dd83c72db2b3a05698d90ee6c0fb2337d19bdb1d46
+/opt/projects/turkey-automation/negah/negah_discover_publisher.py | 10371 | 2026-12-11 00:14:35.734828644 +0000 | f2d75ffc96e563adb250e622a3a8e31cec9a1b747974390fa12fe07964c31603
+/opt/projects/turkey-automation/negah/negah_common.py | 13588 | 2026-12-11 00:27:59.565971137 +0000 | 3b98c7c3625abbca053abbfbc9082825741dfc706c9d0ebbfd9bf6213a4d6f87
+/opt/projects/turkey-automation/khabarlar/bot.py | 17138 | 2026-12-10 17:48:28.730963072 +0000 | 86f79707a21c6d3eff6493bab457e683ac34e744b4dd1ed0826a10a3a38ccdbd
+/opt/projects/turkey-automation/council/run_pooya_council.sh | 556 | 2026-12-12 12:01:39.956699793 +0000 | dddaf93c5ec112c46794b090fb0cf8991e201bd876f1eecb11dfa93e6554c92c
+/opt/projects/turkey-automation/council/pooya_surplus_council.py | 112193 | 2026-12-12 11:59:41.186574244 +0000 | 665a5d547325528ca15c45ea140e721a471fc32bc4cfe88c3ddb039c3679dbed
+/opt/projects/negah_cache_warmer.py | 907 | 2026-12-10 22:58:12.975262802 +0000 | 9349b1c5e818f63d0bbeee05b059fd77b69aa26634f03b450d0fa2238d3a28c1
+/opt/projects/hamzad-core/scripts/hermes_growth_autopilot_daemon.py | 25193 | 2026-11-09 11:44:13.494902513 +0000 | 90871ff48e89199cd44e138175a0f907434a8f1ceb26c733b5133e79e214254d

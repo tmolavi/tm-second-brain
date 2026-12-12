@@ -154,6 +154,29 @@ def hermes_write_text(
             last_err = e
             log.warning("Gateway model %s failed (%s), trying next", m_name, e)
     if not txt:
+        gem_key = os.environ.get("GEMINI_API_KEY", "")
+        if gem_key:
+            for g_model in ("gemini-3.8-flash", "gemini-3.5-flash-lite"):
+                try:
+                    g_req = urllib.request.Request(
+                        f"https://generativelanguage.googleapis.com/v1beta/models/{g_model}:generateContent?key={gem_key}",
+                        data=json.dumps({
+                            "systemInstruction": {"parts": [{"text": sys_prompt}]},
+                            "contents": [{"parts": [{"text": user_prompt}]}],
+                            "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature},
+                        }, ensure_ascii=False).encode("utf-8"),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(g_req, timeout=35, context=SSL_CTX) as gr:
+                        g_res = json.loads(gr.read().decode("utf-8"))
+                    txt = g_res["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    if txt:
+                        break
+                except Exception as ge:
+                    last_err = ge
+                    log.warning("Gemini model %s failed (%s), trying next", g_model, ge)
+    if not txt:
         # Fallback: run the same Hermes Main system+user prompt on Cloudflare Workers AI (@cf/mistralai/mistral-small-3.1-24b-instruct)
         try:
             cf_acc = os.environ.get("CF_ACC", "")

@@ -59,16 +59,17 @@ def generate_econ_article(kw: str) -> dict | None:
         "4. tags: حداکثر ۳ تگ فارسی مرتبط (بدون تاریخ روز).\n"
         "5. image_prompt: پرامپت کوتاه انگلیسی عکاسی مستند اقتصادی/بانکی/بازار مالی برای تصویر ۱۶:۹.\n"
     )
-    req = urllib.request.Request(
-        GATEWAY_URL,
-        data=json.dumps({"model": "hamzad-balanced", "messages": [{"role": "user", "content": prompt}], "max_tokens": 2400, "temperature": 0.4}, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {GATEWAY_KEY}"},
-        method="POST",
+    import sys
+    sys.path.insert(0, "/opt/projects/turkey-automation")
+    from hermes_writer_core import hermes_write_json
+    return hermes_write_json(
+        project_slug="tahavoleghtesadi",
+        skills=["human-persian-copywriter", "seo-geo", "iranian-media-journalism"],
+        agent_role="tahavol-economic-journalist",
+        user_prompt=prompt,
+        max_tokens=2400,
+        temperature=0.4,
     )
-    with urllib.request.urlopen(req, timeout=75, context=SSL_CTX) as r:
-        txt = json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"].strip()
-    m = re.search(r"\{.*\}", txt, re.S)
-    return json.loads(m.group(0)) if m else None
 
 
 def upload_image(prompt: str, slug_id: str, token: str) -> str | None:

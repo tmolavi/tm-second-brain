@@ -86,16 +86,17 @@ def generate_article(kw_row: sqlite3.Row) -> dict | None:
         "4. tags: list of 2-3 concise English tags (always include the platform name).\n"
         "5. image_prompt: realistic editorial photography prompt (16:9) representing the topic.\n"
     )
-    req = urllib.request.Request(
-        GATEWAY_URL,
-        data=json.dumps({"model": "hamzad-balanced", "messages": [{"role": "user", "content": prompt}], "max_tokens": 2200, "temperature": 0.4}, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {GATEWAY_KEY}"},
-        method="POST",
+    import sys
+    sys.path.insert(0, "/opt/projects/turkey-automation")
+    from hermes_writer_core import hermes_write_json
+    return hermes_write_json(
+        project_slug="futureinnovatetech",
+        skills=["seo-geo", "avoid-ai-writing", "google-seo-fundamentals"],
+        agent_role=f"{writer_slug} (Tech Writer)",
+        user_prompt=prompt,
+        max_tokens=2200,
+        temperature=0.4,
     )
-    with urllib.request.urlopen(req, timeout=75, context=SSL_CTX) as r:
-        txt = json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"].strip()
-    m = re.search(r"\{.*\}", txt, re.S)
-    return json.loads(m.group(0)) if m else None
 
 
 def upload_image(prompt: str, slug_id: str, token: str) -> str | None:

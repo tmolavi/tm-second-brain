@@ -69,16 +69,17 @@ def generate_evergreen(kw: str, topic: str) -> dict | None:
         "3. بدون نام خبرگزاری و بدون کلیشه‌های AI (بی‌شک، شایان ذکر است، در دنیای امروز).\n"
         "4. image_prompt یک پرامپت کوتاه انگلیسی عکاسی مستند مرتبط برای تصویر ۱۶:۹ باشد.\n"
     )
-    req = urllib.request.Request(
-        GATEWAY_URL,
-        data=json.dumps({"model": "hamzad-balanced", "messages": [{"role": "user", "content": prompt}], "max_tokens": 2200, "temperature": 0.4}, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {GATEWAY_KEY}"},
-        method="POST",
+    import sys
+    sys.path.insert(0, "/opt/projects/turkey-automation")
+    from hermes_writer_core import hermes_write_json
+    return hermes_write_json(
+        project_slug="vazeh",
+        skills=["human-persian-copywriter", "seo-geo", "avoid-ai-writing", "google-seo-fundamentals"],
+        agent_role="vazeh-editor",
+        user_prompt=prompt,
+        max_tokens=2200,
+        temperature=0.4,
     )
-    with urllib.request.urlopen(req, timeout=75, context=SSL_CTX) as r:
-        txt = json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"].strip()
-    m = re.search(r"\{.*\}", txt, re.S)
-    return json.loads(m.group(0)) if m else None
 
 
 def upload_image(prompt: str) -> int | None:

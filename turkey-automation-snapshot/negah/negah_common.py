@@ -146,6 +146,22 @@ def generate_unified_article(topic: str, source_summary: str = "", mode: str = "
 - tags: آرایه ۳ تا ۴ تگ فارسی مرتبط
 
 فقط JSON خام برگردان بدون markdown."""
+    try:
+        import sys
+        sys.path.insert(0, "/opt/projects/turkey-automation")
+        from hermes_writer_core import hermes_write_json
+        h_res = hermes_write_json(
+            project_slug="negaheiraniannews",
+            skills=["iranian-media-journalism", "google-discover-newsroom-playbook", "human-persian-copywriter"],
+            agent_role="ivna-rep",
+            user_prompt=prompt,
+            max_tokens=2300,
+            temperature=0.35,
+        )
+        if h_res and h_res.get("title"):
+            return h_res
+    except Exception:
+        pass
     res = cf_ai("@cf/mistralai/mistral-small-3.1-24b-instruct", {
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": 2300,

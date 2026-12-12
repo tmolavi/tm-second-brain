@@ -102,24 +102,19 @@ def api_request(path: str, token: str, payload: dict | None = None) -> dict:
 
 
 def call_llm(system_prompt: str, user_prompt: str, model: str = "hamzad-balanced") -> str:
-    body = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-        "temperature": 0.4,
-        "max_tokens": 2400,
-    }
-    req = urllib.request.Request(
-        LLM_URL,
-        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {os.environ.get('HAMZAD_GATEWAY_KEY', '')}"},
-        method="POST",
+    import sys
+    sys.path.insert(0, "/opt/projects/turkey-automation")
+    from hermes_writer_core import hermes_write_text
+    return hermes_write_text(
+        project_slug="tahavoleghtesadi",
+        skills=["human-persian-copywriter", "seo-geo", "iranian-media-journalism"],
+        agent_role="tahavol-insurance-reporter",
+        user_prompt=user_prompt,
+        model=model,
+        max_tokens=2400,
+        temperature=0.4,
+        extra_rules=system_prompt,
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
-        return res["choices"][0]["message"]["content"].strip()
 
 
 def strip_html(raw: str) -> str:

@@ -192,19 +192,25 @@ def rewrite_post(title: str, summary: str, ch: dict, rules_cfg: dict) -> tuple[s
         f"تیتر: {clean_title}\nمتن: {clean_sum}"
     )
     try:
-        code, res = http_post_json(
-            GATEWAY_URL,
-            {"model": "hamzad-balanced", "messages": [{"role": "user", "content": prompt}], "max_tokens": 500, "temperature": 0.35},
-            headers={"Authorization": f"Bearer {GATEWAY_KEY}"},
-            timeout=25,
+        import sys
+        sys.path.insert(0, "/opt/projects/turkey-automation")
+        from hermes_writer_core import hermes_write_text
+        raw_out = hermes_write_text(
+            project_slug="khabarlar",
+            skills=["iranian-media-journalism", "human-persian-copywriter"],
+            agent_role=persona,
+            user_prompt=prompt,
+            max_tokens=500,
+            temperature=0.35,
+            timeout=30,
         )
-        if code == 200:
-            txt = sanitize_telegram_html(res["choices"][0]["message"]["content"])
+        if raw_out:
+            txt = sanitize_telegram_html(raw_out)
             if topic == "closures":
                 txt = ensure_closures_hashtags(txt)
             return txt[:750], True
     except Exception as e:
-        log.warning("Gateway rewrite failed: %s", e)
+        log.warning("Hermes writer rewrite failed: %s", e)
 
     fallback = f"<b>{html.escape(clean_title)}</b>\n\n{html.escape(clean_sum[:350])}\n\n#اخبار #ایران #فوری"
     return fallback, False

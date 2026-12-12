@@ -69,16 +69,17 @@ def generate_sports_article(title: str, desc: str) -> dict | None:
         "image_prompt یک پرامپت کوتاه انگلیسی عکاسی ورزشی واقعی برای تصویر شاخص باشد.\n\n"
         f"تیتر منبع: {title}\nخلاصه: {clean_desc[:1000]}"
     )
-    req = urllib.request.Request(
-        GATEWAY_URL,
-        data=json.dumps({"model": "hamzad-balanced", "messages": [{"role": "user", "content": prompt}], "max_tokens": 1600, "temperature": 0.4}, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {GATEWAY_KEY}"},
-        method="POST",
+    import sys
+    sys.path.insert(0, "/opt/projects/turkey-automation")
+    from hermes_writer_core import hermes_write_json
+    return hermes_write_json(
+        project_slug="rasadvarzeshi",
+        skills=["iranian-media-journalism", "google-discover-newsroom-playbook", "human-persian-copywriter"],
+        agent_role="rasadvarzeshi-sports-editor",
+        user_prompt=prompt,
+        max_tokens=1600,
+        temperature=0.4,
     )
-    with urllib.request.urlopen(req, timeout=60, context=SSL_CTX) as r:
-        txt = json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"].strip()
-    m = re.search(r"\{.*\}", txt, re.S)
-    return json.loads(m.group(0)) if m else None
 
 
 def forge_image_b64(prompt: str) -> str | None:

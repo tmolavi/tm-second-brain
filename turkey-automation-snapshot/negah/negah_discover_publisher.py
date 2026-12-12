@@ -51,7 +51,7 @@ def ftp_upload_bytes(remote_dir, filename, data_bytes):
 
 def ftp_upload_hostdl(remote_dir, filename, data_bytes):
     ftp = ftplib.FTP_TLS("h16.hostdl.co", timeout=20)
-    ftp.login("ivnanews", "***MASKED***")
+    ftp.login("ivnanews", "2ZG41DJEIGBNQLLjv")
     ftp.prot_p()
     ftp.set_pasv(True)
     for part in remote_dir.strip("/").split("/"):

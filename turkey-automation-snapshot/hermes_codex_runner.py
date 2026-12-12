@@ -37,7 +37,12 @@ def record_telemetry(project: str, model: str, ok: bool, summary: str) -> None:
         pass
 
 
-def run_codex(workdir: str, prompt: str, project: str = "hamzad", profile: str | None = None, write: bool = False, timeout: int = 180) -> tuple[int, str]:
+def run_codex(workdir: str, prompt: str, project: str = "hamzad", profile: str | None = None, write: bool = False, timeout: int = 180, skills: list[str] | None = None) -> tuple[int, str]:
+    import sys
+    sys.path.insert(0, "/opt/projects/turkey-automation")
+    from hermes_writer_core import build_hermes_system_prompt
+    ctx = build_hermes_system_prompt(project, skills or ["code-reviewer", "seo-geo", "human-persian-copywriter"], "hermes-codex-supervisor")
+    prompt = f"{ctx}\n\n## Task\n{prompt}" 
     cmd = ["codex", "exec", "--skip-git-repo-check", "-C", workdir]
     if profile:
         cmd.extend(["--profile", profile])

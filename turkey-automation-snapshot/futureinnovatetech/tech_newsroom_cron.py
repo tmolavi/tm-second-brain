@@ -29,7 +29,8 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 def load_token() -> str:
     for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
-        if line.startswith("HERMES_API_TOKEN="***MASKED***"=", 1)[1].strip()
+        if line.startswith("HERMES_API_TOKEN="):
+            return line.split("=", 1)[1].strip()
     raise RuntimeError("HERMES_API_TOKEN missing")
 
 
@@ -92,7 +93,7 @@ def generate_article(kw_row: sqlite3.Row) -> dict | None:
     return hermes_write_json(
         project_slug="futureinnovatetech",
         skills=["seo-geo", "avoid-ai-writing", "google-seo-fundamentals"],
-        agent_role=f"{writer_slug} (Tech Writer)",
+        agent_role=f"{kw_row['author_slug'] or 'ethan-mercer'} (Tech Writer)",
         user_prompt=prompt,
         max_tokens=2200,
         temperature=0.4,

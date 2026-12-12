@@ -18,7 +18,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] rasa
 log = logging.getLogger("rasad")
 
 IRAN_HOST = "root@37.32.8.40"
-NEWSROOM_API_KEY = "***MASKED***"
+NEWSROOM_API_KEY = "nr_live_rasadvarzeshi_ali_larijani_2026"
 CREATE_URL = "https://rasadvarzeshi.com/api/newsroom/posts/create"
 LATEST_URL = "https://rasadvarzeshi.com/api/newsroom/posts/latest"
 GATEWAY_URL = "http://127.0.0.1:8080/v1/chat/completions"
@@ -131,7 +131,8 @@ def main():
             payload["image_base64"] = img_b64
         res = iran_curl_post(CREATE_URL, payload)
         if res.get("success"):
-            pub_url = res.get("url", "")
+            post_obj = res.get("post") or {}
+            pub_url = post_obj.get("url") or res.get("url", "")
             conn.execute("INSERT OR IGNORE INTO published (link, title, url, ts) VALUES (?, ?, ?, ?)", (link, art["title"], pub_url, datetime.now(timezone.utc).isoformat()))
             conn.commit()
             log.info("PUBLISHED via Iran proxy: %s -> %s", art["title"], pub_url)

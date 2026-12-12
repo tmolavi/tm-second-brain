@@ -23,7 +23,7 @@ def record_telemetry(project: str, model: str, ok: bool, summary: str) -> None:
             (
                 str(uuid.uuid4()),
                 project,
-                "hermes-codex-cli",
+                "hermes-codex-engineer",
                 "engineering_task",
                 model,
                 json.dumps({"outcome": "WIN" if ok else "LOSS"}, ensure_ascii=False),
